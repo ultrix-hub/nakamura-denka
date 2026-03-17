@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ナカムラ電化 | 離れて暮らす親御さんを見守る地域の電気屋さん</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            400: '#38bdf8',
+                            500: '#0ea5e9', // クリアなスカイブルー
+                            600: '#0284c7', 
+                        },
+                        accent: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            500: '#f59e0b', // 温かみのあるイエローオレンジ
+                            600: '#d97706',
+                        }
+                    },
+                    animation: {
+                        'infinite-scroll': 'infinite-scroll 35s linear infinite',
+                        'float': 'float 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        'infinite-scroll': {
+                            from: { transform: 'translateX(0)' },
+                            to: { transform: 'translateX(-50%)' }, /* Track全体の半分の距離を移動 */
+                        },
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Noto Sans JP', sans-serif; color: #334155; }
+        
+        /* 両端をぼかすマスク（スライダー用） */
+        .mask-image-gradient {
+            -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+        }
+
+        /* スクロール時のフェードイン用クラス */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* スライダーホバー時に停止 */
+        .pause-on-hover:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes instagram-marquee-scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+        .instagram-marquee-wrap {
+            overflow: hidden;
+        }
+        .instagram-marquee-track {
+            display: flex;
+            gap: 1rem;
+            width: max-content;
+            animation: instagram-marquee-scroll 90s linear infinite;
+            will-change: transform;
+        }
+        .instagram-marquee-track:hover {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body class="antialiased bg-slate-50 overflow-x-hidden">
+
+    <!-- ヘッダー -->
+    <header class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 h-20 flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="bg-brand-50 p-2 rounded-xl mr-3">
+                    <i data-lucide="zap" class="w-6 h-6 text-brand-500"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-black text-slate-800 tracking-tight">ナカムラ電化</h1>
+                    <p class="text-[10px] md:text-xs text-brand-600 font-bold hidden sm:block">長崎県西海市大瀬戸町の地域密着サポート</p>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center bg-brand-50 rounded-full pl-6 pr-2 py-2">
+                <div class="text-right mr-4">
+                    <p class="text-[10px] text-slate-500 font-bold mb-0.5">お気軽にご相談ください</p>
+                    <p class="text-lg font-black text-brand-600 flex items-center justify-end tracking-wider">0959-22-0664</p>
+                </div>
+                <a href="#contact" class="bg-accent-500 hover:bg-accent-600 text-white font-bold py-2.5 px-6 rounded-full shadow-md transition duration-300 transform hover:scale-105 flex items-center">
+                    <i data-lucide="phone-call" class="w-4 h-4 mr-2"></i>電話する
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ヒーローセクション -->
+    <section class="relative pt-16 pb-24 md:pt-24 md:pb-32 overflow-hidden">
+        <img
+            src="./ChatGPT Image 2026年3月17日 17_56_39.png"
+            alt="夕暮れの窓辺で遠方の家族を想う女性のイメージ"
+            class="absolute inset-0 w-full h-full object-cover"
+            loading="eager"
+        >
+        <div class="absolute inset-0 bg-slate-900/45"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-slate-900/25 via-slate-900/40 to-slate-900/55"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 relative z-10 text-center fade-in-up">
+            <div class="inline-flex items-center bg-white/95 px-4 py-2 rounded-full shadow-sm border border-white/70 mb-8">
+                <i data-lucide="map-pin" class="w-4 h-4 text-accent-500 mr-2"></i>
+                <span class="text-sm font-bold text-slate-600">長崎県西海市大瀬戸町・遠方のご家族からのご相談対応</span>
+            </div>
+            
+            <h2 class="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight mb-8 tracking-tight">
+                離れて暮らしていても、<br>
+                親のそばに<span class="relative inline-block text-accent-100 mx-1">
+                    安心
+                    <svg class="absolute w-full h-3 -bottom-1 left-0 text-accent-500 opacity-70" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 5 Q 50 10 100 5" stroke="currentColor" stroke-width="4" fill="transparent"/></svg>
+                </span>を。
+            </h2>
+            
+            <p class="text-lg md:text-xl text-slate-100 font-medium leading-relaxed mb-10">
+                遠くに住むあなたに代わって、地域で親御さんの暮らしを支えます。<br class="hidden md:block">
+                ただの電気屋ではなく、ご年配の暮らしの相談先でありたい。
+            </p>
+
+            <a href="#contact" class="inline-flex bg-accent-500 hover:bg-accent-600 text-white text-lg md:text-xl font-bold py-4 px-10 rounded-full shadow-[0_8px_30px_rgb(245,158,11,0.3)] transition duration-300 transform hover:-translate-y-1 items-center">
+                <i data-lucide="phone" class="w-5 h-5 mr-2 animate-bounce"></i> 親の暮らしについて相談する
+            </a>
+        </div>
+    </section>
+
+    <!-- サポートの様子 -->
+    <section class="py-14 md:py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 fade-in-up">
+            <div class="text-center mb-10">
+                <h2 class="text-sm font-black text-brand-500 uppercase tracking-widest mb-2">Scene</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-slate-800">サポートの様子</h3>
+                <p class="text-slate-600 mt-2">ご家族とご本人に寄り添う、実際の対応イメージです</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <figure class="bg-slate-50 border border-slate-100 rounded-3xl overflow-hidden shadow-sm">
+                    <img
+                        src="./ChatGPT Image 2026年3月17日 17_41_23.png"
+                        alt="ご自宅でヒアリングしながらご家族連携を行う様子"
+                        class="w-full aspect-[4/3] object-cover"
+                        loading="lazy"
+                    >
+                    <figcaption class="p-4 text-sm text-slate-600 font-medium">訪問時のヒアリングとご家族への丁寧な報告</figcaption>
+                </figure>
+
+                <figure class="bg-slate-50 border border-slate-100 rounded-3xl overflow-hidden shadow-sm">
+                    <img
+                        src="./ChatGPT Image 2026年3月17日 17_41_29.png"
+                        alt="訪問前後で遠方のご家族と電話連携する様子"
+                        class="w-full aspect-[4/3] object-cover"
+                        loading="lazy"
+                    >
+                    <figcaption class="p-4 text-sm text-slate-600 font-medium">遠方のご家族ともこまめに連絡しながら対応</figcaption>
+                </figure>
+
+                <figure class="bg-slate-50 border border-slate-100 rounded-3xl overflow-hidden shadow-sm">
+                    <img
+                        src="./ChatGPT Image 2026年3月17日 17_41_42.png"
+                        alt="ご家族と一緒に見守りサポート内容を確認する様子"
+                        class="w-full aspect-[4/3] object-cover"
+                        loading="lazy"
+                    >
+                    <figcaption class="p-4 text-sm text-slate-600 font-medium">ご本人・ご家族・地域の三者で安心をつくる支援</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- お悩み図解セクション -->
+    <section class="py-16 md:py-24 bg-white relative z-20 -mt-10 rounded-t-[3rem] shadow-[0_-10px_40px_rgba(0,0,0,0.02)]">
+        <div class="max-w-5xl mx-auto px-4 fade-in-up">
+            <div class="text-center mb-12">
+                <h3 class="text-2xl md:text-3xl font-bold text-slate-800">こんな心配、ありませんか？</h3>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                <!-- 悩み1 -->
+                <div class="bg-slate-50 p-6 rounded-3xl text-center border border-slate-100 transform transition hover:-translate-y-1">
+                    <div class="bg-red-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="alert-circle" class="w-8 h-8 text-red-400"></i>
+                    </div>
+                    <p class="font-bold text-slate-700 leading-snug">親が無理をして<br>いないか心配</p>
+                </div>
+                <!-- 悩み2 -->
+                <div class="bg-slate-50 p-6 rounded-3xl text-center border border-slate-100 transform transition hover:-translate-y-1">
+                    <div class="bg-brand-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="lightbulb-off" class="w-8 h-8 text-brand-400"></i>
+                    </div>
+                    <p class="font-bold text-slate-700 leading-snug">電球交換など<br>危ない作業が不安</p>
+                </div>
+                <!-- 悩み3 -->
+                <div class="bg-slate-50 p-6 rounded-3xl text-center border border-slate-100 transform transition hover:-translate-y-1">
+                    <div class="bg-accent-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="map-pin-off" class="w-8 h-8 text-accent-400"></i>
+                    </div>
+                    <p class="font-bold text-slate-700 leading-snug">遠方ですぐに<br>駆けつけられない</p>
+                </div>
+                <!-- 悩み4 -->
+                <div class="bg-slate-50 p-6 rounded-3xl text-center border border-slate-100 transform transition hover:-translate-y-1">
+                    <div class="bg-slate-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="help-circle" class="w-8 h-8 text-slate-400"></i>
+                    </div>
+                    <p class="font-bold text-slate-700 leading-snug">どこに頼めば<br>いいか分からない</p>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center bg-brand-50 p-6 md:p-8 rounded-3xl border border-brand-100">
+                <i data-lucide="check-circle-2" class="w-10 h-10 text-brand-500 mx-auto mb-3"></i>
+                <h4 class="text-xl md:text-2xl font-black text-brand-600 mb-2">そのお悩み、私たちが動きます。</h4>
+                <p class="text-slate-600 font-medium">高齢のご家族の暮らしに、ちょうどいい距離で寄り添う地域の味方です。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- サービス内容（アイコンメイン） -->
+    <section class="py-16 md:py-24 bg-slate-50">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-sm font-black text-brand-500 uppercase tracking-widest mb-2">Service</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-slate-800">ナカムラ電化ができること</h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 fade-in-up">
+                <!-- 1 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 flex flex-col items-center text-center">
+                    <div class="w-20 h-20 bg-brand-50 rounded-2xl flex items-center justify-center mb-6 text-brand-500 transform rotate-3">
+                        <i data-lucide="tv" class="w-10 h-10"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-800 mb-3">家電の修理・相談</h4>
+                    <p class="text-sm text-slate-600">調子が悪い家電の点検や、環境に合わせた買い替えのご提案。</p>
+                </div>
+                <!-- 2 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 flex flex-col items-center text-center">
+                    <div class="w-20 h-20 bg-accent-50 rounded-2xl flex items-center justify-center mb-6 text-accent-500 transform -rotate-3">
+                        <i data-lucide="lightbulb" class="w-10 h-10"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-800 mb-3">照明・電気まわり</h4>
+                    <p class="text-sm text-slate-600">高い場所の電球交換や、暗い場所への照明追加など安全対策。</p>
+                </div>
+                <!-- 3 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 flex flex-col items-center text-center">
+                    <div class="w-20 h-20 bg-brand-50 rounded-2xl flex items-center justify-center mb-6 text-brand-500 transform rotate-3">
+                        <i data-lucide="book-open" class="w-10 h-10"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-800 mb-3">使い方の説明</h4>
+                    <p class="text-sm text-slate-600">リモコン操作や新しい家電の使い方も、何度でも丁寧にご説明。</p>
+                </div>
+                <!-- 4 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 flex flex-col items-center text-center sm:col-span-2 lg:col-span-1">
+                    <div class="w-20 h-20 bg-accent-50 rounded-2xl flex items-center justify-center mb-6 text-accent-500 transform -rotate-3">
+                        <i data-lucide="home" class="w-10 h-10"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-800 mb-3">小さな困りごと相談</h4>
+                    <p class="text-sm text-slate-600">「どこに頼めばいいか分からない」お家の不便も、まずはご相談を。</p>
+                </div>
+                <!-- 5 (強調) -->
+                <div class="bg-brand-500 p-8 rounded-3xl shadow-lg text-white flex flex-col items-center text-center sm:col-span-2 relative overflow-hidden">
+                    <div class="absolute right-0 bottom-0 opacity-10 transform translate-x-1/4 translate-y-1/4">
+                        <i data-lucide="smartphone" class="w-48 h-48"></i>
+                    </div>
+                    <div class="w-20 h-20 bg-white/20 rounded-2xl flex items-center justify-center mb-6 backdrop-blur-sm z-10">
+                        <i data-lucide="users" class="w-10 h-10 text-white"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3 z-10">遠方家族との連携・報告</h4>
+                    <p class="text-brand-50 z-10">作業の完了報告はもちろん、訪問時に気づいたご本人の様子や暮らしの状況をご家族にしっかりお伝えします。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ご利用の流れ（矢印で図解） -->
+    <section class="py-16 md:py-24 bg-white">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-sm font-black text-brand-500 uppercase tracking-widest mb-2">Step</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-slate-800">ご相談の流れ</h3>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8 fade-in-up">
+                <!-- STEP 1 -->
+                <div class="w-full md:w-1/3 text-center">
+                    <div class="bg-slate-50 border-2 border-slate-100 rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-4 relative z-10">
+                        <span class="absolute -top-2 -left-2 bg-brand-500 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">1</span>
+                        <i data-lucide="phone-call" class="w-10 h-10 text-brand-500"></i>
+                    </div>
+                    <h4 class="font-bold text-lg text-slate-800 mb-2">お電話でご相談</h4>
+                    <p class="text-sm text-slate-600">ご家族からでも、ご本人からでも。まずは状況をお聞かせください。</p>
+                </div>
+
+                <!-- 矢印 -->
+                <i data-lucide="arrow-down" class="md:hidden w-8 h-8 text-slate-300"></i>
+                <i data-lucide="arrow-right" class="hidden md:block w-10 h-10 text-slate-300 flex-shrink-0"></i>
+
+                <!-- STEP 2 -->
+                <div class="w-full md:w-1/3 text-center">
+                    <div class="bg-slate-50 border-2 border-slate-100 rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-4 relative z-10">
+                        <span class="absolute -top-2 -left-2 bg-brand-500 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">2</span>
+                        <i data-lucide="car" class="w-10 h-10 text-brand-500"></i>
+                    </div>
+                    <h4 class="font-bold text-lg text-slate-800 mb-2">現地へ訪問・確認</h4>
+                    <p class="text-sm text-slate-600">ご実家へ訪問し、お困りごとの原因を直接確認します。</p>
+                </div>
+
+                <!-- 矢印 -->
+                <i data-lucide="arrow-down" class="md:hidden w-8 h-8 text-slate-300"></i>
+                <i data-lucide="arrow-right" class="hidden md:block w-10 h-10 text-slate-300 flex-shrink-0"></i>
+
+                <!-- STEP 3 -->
+                <div class="w-full md:w-1/3 text-center">
+                    <div class="bg-brand-50 border-2 border-brand-200 rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-4 relative z-10 shadow-lg shadow-brand-500/20">
+                        <span class="absolute -top-2 -left-2 bg-brand-500 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">3</span>
+                        <i data-lucide="check-circle" class="w-10 h-10 text-brand-500"></i>
+                    </div>
+                    <h4 class="font-bold text-lg text-brand-600 mb-2">解決 ＆ ご報告</h4>
+                    <p class="text-sm text-slate-600">対応完了後、遠方のご家族へ状況やご本人の様子をご報告します。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 利用者様の声（無限ループスライダー） -->
+    <section class="py-16 md:py-24 bg-brand-50 overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 fade-in-up">
+            <div class="text-center mb-12">
+                <h2 class="text-sm font-black text-brand-500 uppercase tracking-widest mb-2">Voice</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-slate-800">具体的な対応事例</h3>
+                <p class="text-slate-600 mt-2">遠方のご家族からいただいたご相談と解決例</p>
+            </div>
+        </div>
+
+        <!-- 無限スライダー実装部分 -->
+        <div class="w-full relative fade-in-up">
+            <div class="mask-image-gradient w-full overflow-hidden flex py-4">
+                <!-- トラック（幅をアイテムの合計x2にして半分移動させる） -->
+                <div class="flex whitespace-nowrap animate-infinite-scroll pause-on-hover w-max items-stretch">
+                    
+                    <!-- 1セット目 -->
+                    <div class="w-72 md:w-80 mx-4 bg-white rounded-3xl p-6 shadow-sm border border-slate-100 flex-shrink-0 whitespace-normal flex flex-col">
+                        <div class="flex items-center mb-3">
+                            <i data-lucide="thermometer-sun" class="w-5 h-5 text-brand-500 mr-2"></i>
+                            <h4 class="font-bold text-slate-800">エアコンが効かない</h4>
+                        </div>
+                        <span class="text-xs font-bold text-brand-600 bg-brand-50 px-2 py-1 rounded inline-block w-max mb-3">県外の娘様より</span>
+                        <p class="text-sm text-slate-600 mb-4 flex-grow">「母が暑いのに我慢しているみたい」とご相談。訪問するとリモコンが送風になっていました。正しい使い方を説明し、娘様にもご報告しました。</p>
+                    </div>
+
+                    <div class="w-72 md:w-80 mx-4 bg-white rounded-3xl p-6 shadow-sm border border-slate-100 flex-shrink-0 whitespace-normal flex flex-col">
+                        <div class="flex items-center mb-3">
+                            <i data-lucide="lightbulb-off" class="w-5 h-5 text-brand-500 mr-2"></i>
+                            <h4 class="font-bold text-slate-800">電球交換が危ない</h4>
+                        </div>
+                        <span class="text-xs font-bold text-brand-600 bg-brand-50 px-2 py-1 rounded inline-block w-max mb-3">市外の息子様より</span>
+                        <p class="text-sm text-slate-600 mb-4 flex-grow">「父が脚立に乗って交換しようとするので危ない」との声。すぐに訪問して交換し、長寿命のLEDもご提案。転倒リスクを減らせました。</p>
+                    </div>
+
+                    <div class="w-72 md:w-80 mx-4 bg-white rounded-3xl p-6 shadow-sm border border-slate-100 flex-shrink-0 whitespace-normal flex flex-col">
+                        <div class="flex items-center mb-3">
+                            <i data-lucide="help-circle" class="w-5 h-5 text-brand-500 mr-2"></i>
+                            <h4 class="font-bold text-slate-800">使い方が分からない</h4>
+                        </div>
+                        <span class="text-xs font-bold text-brand-600 bg-brand-50 px-2 py-1 rounded inline-block w-max mb-3">ご近所の方より</span>
+                        <p class="text-sm text-slate-600 mb-4 flex-grow">「テレビが壊れた」とお電話。確認すると入力切替が変わっていただけでした。よく使うボタンにシールを貼り、分かりやすく解決しました。</p>
+                    </div>
+
+                    <div class="w-72 md:w-80 mx-4 bg-white rounded-3xl p-6 shadow-sm border border-slate-100 flex-shrink-0 whitespace-normal flex flex-col">
+                        <div class="flex items-center mb-3">
+                            <i data-lucide="plug" class="w-5 h-5 text-brand-500 mr-2"></i>
+                            <h4 class="font-bold text-slate-800">コンセントが焦げた</h4>
+                        </div>
+                        <span class="text-xs font-bold text-brand-600 bg-brand-50 px-2 py-1 rounded inline-block w-max mb-3">遠方の息子様より</span>
+                        <p class="text-sm text-slate-600 mb-4 flex-grow">「実家のコンセントが黒いと聞いて心配」とご相談。すぐに訪問して安全な部品に交換。漏電チェックも行い、ご家族に安心をお届けしました。</p>
+                    </div>
+
+                    <!-- 2セット目（ループ用・1セット目と全く同じ） -->
+                    <div class="w-72 md:w-80 mx-4 bg-white rounded-3xl p-6 shadow-sm border border-slate-100 flex-shrink-0 whitespace-normal flex flex-col">
+                        <div class="flex items-center mb-3">
+                            <i data-lucide="thermometer-sun" class="w-5 h-5 text-brand-500 mr-2"></i>
+                            <h4 class="font-bold text-slate-800">エアコンが効かない</h4>
+                        </div>
+                        <span class="text-xs font-bold text-brand-600 bg-brand-50 px-2 py-1 rounded inline-block w-max mb-3">県外の娘様より</span>
+                        <p class="text-sm text-slate-600 mb-4 flex-grow">「母が暑いのに我慢しているみたい」とご相談。訪問するとリモコンが送風になっていました。正しい使い方を説明し、娘様にもご報告しました。</p>
+                    </div>
+
+                    <div class="w-72 md:w-80 mx-4 bg-white rounded-3xl p-6 shadow-sm border border-slate-100 flex-shrink-0 whitespace-normal flex flex-col">
+                        <div class="flex items-center mb-3">
+                            <i data-lucide="lightbulb-off" class="w-5 h-5 text-brand-500 mr-2"></i>
+                            <h4 class="font-bold text-slate-800">電球交換が危ない</h4>
+                        </div>
+                        <span class="text-xs font-bold text-brand-600 bg-brand-50 px-2 py-1 rounded inline-block w-max mb-3">市外の息子様より</span>
+                        <p class="text-sm text-slate-600 mb-4 flex-grow">「父が脚立に乗って交換しようとするので危ない」との声。すぐに訪問して交換し、長寿命のLEDもご提案。転倒リスクを減らせました。</p>
+                    </div>
+
+                    <div class="w-72 md:w-80 mx-4 bg-white rounded-3xl p-6 shadow-sm border border-slate-100 flex-shrink-0 whitespace-normal flex flex-col">
+                        <div class="flex items-center mb-3">
+                            <i data-lucide="help-circle" class="w-5 h-5 text-brand-500 mr-2"></i>
+                            <h4 class="font-bold text-slate-800">使い方が分からない</h4>
+                        </div>
+                        <span class="text-xs font-bold text-brand-600 bg-brand-50 px-2 py-1 rounded inline-block w-max mb-3">ご近所の方より</span>
+                        <p class="text-sm text-slate-600 mb-4 flex-grow">「テレビが壊れた」とお電話。確認すると入力切替が変わっていただけでした。よく使うボタンにシールを貼り、分かりやすく解決しました。</p>
+                    </div>
+
+                    <div class="w-72 md:w-80 mx-4 bg-white rounded-3xl p-6 shadow-sm border border-slate-100 flex-shrink-0 whitespace-normal flex flex-col">
+                        <div class="flex items-center mb-3">
+                            <i data-lucide="plug" class="w-5 h-5 text-brand-500 mr-2"></i>
+                            <h4 class="font-bold text-slate-800">コンセントが焦げた</h4>
+                        </div>
+                        <span class="text-xs font-bold text-brand-600 bg-brand-50 px-2 py-1 rounded inline-block w-max mb-3">遠方の息子様より</span>
+                        <p class="text-sm text-slate-600 mb-4 flex-grow">「実家のコンセントが黒いと聞いて心配」とご相談。すぐに訪問して安全な部品に交換。漏電チェックも行い、ご家族に安心をお届けしました。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram投稿スライダー -->
+    <section class="py-16 md:py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-4 fade-in-up">
+            <div class="text-center mb-12">
+                <h2 class="text-sm font-black text-brand-500 uppercase tracking-widest mb-2">Instagram</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-slate-800">インスタ最新投稿</h3>
+                <p class="text-slate-600 mt-2">最新投稿5件を埋め込み表示しています</p>
+            </div>
+
+            <div class="instagram-marquee-wrap mask-image-gradient pb-4 px-1">
+                <div id="instagram-track" class="instagram-marquee-track"></div>
+            </div>
+
+            <div class="text-center mt-4">
+                <a href="https://www.instagram.com/nakamura.denka?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center text-brand-600 font-bold hover:text-brand-500 transition">
+                    <i data-lucide="instagram" class="w-4 h-4 mr-2"></i>@nakamura.denka を見る
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- お問い合わせ・店舗情報 CTA -->
+    <section id="contact" class="py-16 md:py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-4 fade-in-up">
+            <div class="bg-gradient-to-br from-brand-500 to-brand-600 rounded-[2rem] shadow-2xl overflow-hidden text-white relative">
+                <div class="absolute top-0 right-0 -mt-10 -mr-10 text-brand-400 opacity-30">
+                    <i data-lucide="phone-call" class="w-64 h-64"></i>
+                </div>
+                
+                <div class="p-8 md:p-12 relative z-10 flex flex-col md:flex-row items-center justify-between">
+                    <div class="mb-10 md:mb-0 md:pr-8 md:w-1/2 text-center md:text-left">
+                        <h2 class="text-2xl md:text-3xl font-bold mb-4 leading-snug">まずは、「こんなこと<br>相談していいのかな」<br>からで大丈夫です。</h2>
+                        <p class="text-brand-100 font-medium leading-relaxed">
+                            親御さんの暮らしのことで気になることがあれば、深刻になる前に、まずはお電話ください。
+                        </p>
+                    </div>
+                    
+                    <div class="bg-white text-slate-800 p-8 rounded-3xl shadow-lg w-full md:w-1/2 text-center">
+                        <p class="text-sm font-bold text-brand-500 mb-2 tracking-widest bg-brand-50 inline-block px-3 py-1 rounded-full">お電話でのご相談はこちら</p>
+                        <a href="tel:0959220664" class="block text-4xl md:text-5xl font-black text-slate-800 hover:text-accent-500 transition-colors my-4">
+                            0959-22-0664
+                        </a>
+                        <p class="text-sm text-slate-500 font-medium pb-4">営業時間 9:00〜18:00 (日曜定休)</p>
+                        <a href="https://www.instagram.com/tof71603?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center justify-center gap-2 text-sm font-bold text-brand-600 hover:text-brand-500 transition mb-6">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>Instagramでお問い合わせ
+                        </a>
+                        <p class="text-xs text-slate-500 border-b border-slate-100 pb-6 mb-6">※投稿欄とは別の問い合わせ用Instagramです</p>
+                        
+                        <div class="text-left bg-slate-50 p-4 rounded-2xl">
+                            <h3 class="font-bold text-slate-700 mb-2">ナカムラ電化</h3>
+                            <div class="space-y-2 text-sm text-slate-600">
+                                <p class="flex items-start">
+                                    <i data-lucide="map-pin" class="w-4 h-4 text-brand-500 mr-2 mt-0.5 flex-shrink-0"></i>
+                                    <span>〒857-2302<br>長崎県西海市大瀬戸町瀬戸樫浦郷2278-62</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- フッター -->
+    <footer class="bg-slate-100 text-slate-500 py-10">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+            <div class="mb-4 md:mb-0 flex flex-col items-center md:items-start">
+                <div class="flex items-center mb-2">
+                    <i data-lucide="zap" class="w-5 h-5 text-brand-400 mr-2"></i>
+                    <span class="text-lg font-bold text-slate-700 tracking-wider">ナカムラ電化</span>
+                </div>
+                <p class="text-xs font-medium">長崎県西海市大瀬戸町の地域密着サポート・電気店</p>
+            </div>
+            <p class="text-xs opacity-80">
+                &copy; Nakamura Denka. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- モバイル用 固定フッターCTA -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur shadow-[0_-10px_20px_rgba(0,0,0,0.05)] p-3 md:hidden z-50 pb-safe">
+        <div class="flex items-center gap-2">
+            <a href="tel:0959220664" class="w-1/2 bg-accent-500 text-white font-bold py-3.5 px-3 rounded-full flex justify-center items-center shadow-lg active:scale-95 transition-transform text-sm">
+                <i data-lucide="phone" class="w-4 h-4 mr-1.5 animate-pulse"></i>電話する
+            </a>
+            <a href="https://www.instagram.com/tof71603?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer"
+                class="w-1/2 bg-brand-500 text-white font-bold py-3.5 px-3 rounded-full flex justify-center items-center shadow-lg active:scale-95 transition-transform text-sm">
+                <i data-lucide="instagram" class="w-4 h-4 mr-1.5"></i>Instagram
+            </a>
+        </div>
+    </div>
+    <a href="https://www.instagram.com/tof71603?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer"
+        class="hidden md:inline-flex fixed right-6 bottom-6 z-50 bg-brand-500 hover:bg-brand-600 text-white font-bold py-3 px-5 rounded-full items-center shadow-xl transition-transform hover:-translate-y-0.5">
+        <i data-lucide="instagram" class="w-4 h-4 mr-2"></i>Instagramで問い合わせ
+    </a>
+
+    <script>
+        // Lucideアイコンの初期化
+        lucide.createIcons();
+
+        // スクロールフェードインアニメーションの制御
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target); // 一度表示されたら監視を解除
+                    }
+                });
+            }, observerOptions);
+
+            const fadeElements = document.querySelectorAll('.fade-in-up');
+            fadeElements.forEach(el => {
+                observer.observe(el);
+            });
+
+            // Instagram投稿スライダー（新しい順で5件を埋め込み表示）
+            const instagramPosts = [
+                {
+                    url: 'https://www.instagram.com/nakamura.denka/p/B6CuYhlgHhN/',
+                    embedUrl: 'https://www.instagram.com/p/B6CuYhlgHhN/embed/captioned/'
+                },
+                {
+                    url: 'https://www.instagram.com/nakamura.denka/p/B6CRTjnAhCG/',
+                    embedUrl: 'https://www.instagram.com/p/B6CRTjnAhCG/embed/captioned/'
+                },
+                {
+                    url: 'https://www.instagram.com/nakamura.denka/p/B54_ck1AMxk/',
+                    embedUrl: 'https://www.instagram.com/p/B54_ck1AMxk/embed/captioned/'
+                },
+                {
+                    url: 'https://www.instagram.com/nakamura.denka/p/B512yddAEQN/',
+                    embedUrl: 'https://www.instagram.com/p/B512yddAEQN/embed/captioned/'
+                },
+                {
+                    url: 'https://www.instagram.com/nakamura.denka/p/B50DBoWg2Ie/',
+                    embedUrl: 'https://www.instagram.com/p/B50DBoWg2Ie/embed/captioned/'
+                }
+            ];
+
+            const instagramTrack = document.getElementById('instagram-track');
+
+            if (instagramTrack) {
+                const sliderPosts = [...instagramPosts.slice(0, 5), ...instagramPosts.slice(0, 5)];
+                sliderPosts.forEach((post) => {
+                    const card = document.createElement('div');
+                    card.className = 'w-[320px] md:w-[360px] bg-white border border-slate-100 rounded-3xl overflow-hidden flex-shrink-0 p-3';
+
+                    card.innerHTML = `
+                        <iframe
+                            src="${post.embedUrl}"
+                            title="Instagram post embed"
+                            loading="lazy"
+                            allowtransparency="true"
+                            class="w-full rounded-2xl border border-slate-100 bg-white"
+                            style="height: 620px;">
+                        </iframe>
+                        <a href="${post.url}" target="_blank" rel="noopener noreferrer"
+                           class="mt-3 inline-flex items-center text-sm font-bold text-brand-600 hover:text-brand-500 transition">
+                           Instagramで投稿を見る
+                        </a>
+                    `;
+
+                    instagramTrack.appendChild(card);
+                });
+            }
+
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
